@@ -164,10 +164,11 @@ class WalletPageState extends State<WalletPage> {
     return AppScaffold(
       showBack: true,
       trailing: [
+        Spacer(),
         LanguageSwitcher(),
-        const Spacer(),
+        SizedBox(width: 10),
         AppIcon(
-          icon: CupertinoIcons.person_fill,
+          icon: CupertinoIcons.person,
           onClick: () {
             Navigator.push(
               context,

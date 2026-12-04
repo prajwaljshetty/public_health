@@ -189,6 +189,31 @@ class AppLocalizationsKn extends AppLocalizations {
   String get unableToLoadAccount => 'ಖಾತೆ ವಿವರಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಆಗಲಿಲ್ಲ.';
 
   @override
+  String get notificationsTitle => 'ಅಧಿಸೂಚನೆಗಳು';
+
+  @override
+  String get notificationsSubtitle =>
+      'ನಿಮ್ಮ ಮನೆಯ ಚಟುವಟಿಕೆಗಳ ಕುರಿತು ಮಾಹಿತಿ ಪಡೆಯಿರಿ.';
+
+  @override
+  String get markAllRead => 'ಎಲ್ಲವನ್ನೂ ಓದಿದಂತೆ ಗುರುತಿಸಿ';
+
+  @override
+  String get all => 'ಎಲ್ಲಾ';
+
+  @override
+  String get unread => 'ಓದದಿರುವವು';
+
+  @override
+  String get allCaughtUp => 'ಎಲ್ಲವನ್ನೂ ನೋಡಿದ್ದೀರಿ!';
+
+  @override
+  String get noUnreadNotifications => 'ಓದದ ಅಧಿಸೂಚನೆಗಳಿಲ್ಲ.';
+
+  @override
+  String get noNotifications => 'ಇನ್ನೂ ಯಾವುದೇ ಅಧಿಸೂಚನೆಗಳಿಲ್ಲ.';
+
+  @override
   String get walletTitle => 'ವಾಲೆಟ್';
 
   @override

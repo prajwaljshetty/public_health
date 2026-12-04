@@ -19,6 +19,9 @@ import 'package:public_health/l10n/app_localizations.dart';
 // Request Flow Pages
 import 'package:public_health/App/Household/Pickup%20Request%20Flow/location.dart';
 
+// Notification Page ;
+import 'package:public_health/App/Household/notification.dart';
+
 // Wallet Page ;
 import 'package:public_health/App/Household/wallet.dart';
 
@@ -46,7 +49,7 @@ class HomePage extends StatelessWidget {
         const LanguageSwitcher(),
         Spacer(),
         AppIcon(
-          icon: CupertinoIcons.creditcard_fill,
+          icon: CupertinoIcons.creditcard,
           onClick: () {
             Navigator.push(
               context,
@@ -56,7 +59,17 @@ class HomePage extends StatelessWidget {
         ),
         const SizedBox(width: 10),
         AppIcon(
-          icon: CupertinoIcons.person_fill,
+          icon: CupertinoIcons.bell,
+          onClick: () {
+            Navigator.push(
+              context,
+              CupertinoPageRoute(builder: (_) => const NotificationsPage()),
+            );
+          },
+        ),
+        SizedBox(width: 10),
+        AppIcon(
+          icon: CupertinoIcons.person,
           onClick: () {
             Navigator.push(
               context,

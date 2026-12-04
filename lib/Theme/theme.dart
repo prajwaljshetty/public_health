@@ -5,17 +5,23 @@ class AppColors {
   static const backgroundblack = CupertinoColors.black;
   static const layering = Color.fromARGB(255, 239, 239, 239);
   static const surface = Color(0xFFF5F7F7);
+
   static const border = CupertinoColors.black;
+
   static const accent = Color(0xFF19673F);
+  static const accentSoft = Color(0xFFE2F1E8);
   static const activegreen = CupertinoColors.activeGreen;
   static const activeblue = CupertinoColors.activeBlue;
-  static const accentSoft = Color(0xFFE2F1E8);
+
   static const yellow = Color(0xFFE8E3D0);
   static const boxyellow = Color.fromARGB(255, 165, 150, 118);
+
   static const textPrimary = CupertinoColors.black;
   static const textSecondary = CupertinoColors.systemGrey;
+
   static const primarycoin = Color(0xFFE3B81C);
   static const secondarycoin = Color(0xFFB8910F);
+
   static const red = CupertinoColors.systemRed;
 }
 
@@ -26,40 +32,48 @@ class AppText {
     letterSpacing: -0.6,
     color: AppColors.textPrimary,
   );
+
   static const subtitle = TextStyle(
     fontSize: 16,
     color: AppColors.textSecondary,
   );
+
   static const label = TextStyle(
     fontSize: 14,
     fontWeight: FontWeight.w600,
     color: AppColors.textPrimary,
   );
+
   static const indicator = TextStyle(
     fontSize: 14,
     fontWeight: FontWeight.w600,
     color: AppColors.textSecondary,
   );
+
   static const cardTitle = TextStyle(
     fontSize: 16,
     fontWeight: FontWeight.w700,
     color: AppColors.textPrimary,
   );
+
   static const cardSubtitle = TextStyle(
     fontSize: 14,
     fontWeight: FontWeight.w600,
     color: AppColors.textSecondary,
   );
+
   static const caption = TextStyle(
     fontSize: 12.5,
     color: AppColors.textSecondary,
     height: 1.4,
   );
+
   static const button = TextStyle(
     fontSize: 16,
     fontWeight: FontWeight.w700,
     color: CupertinoColors.white,
   );
+
   static const error = TextStyle(
     fontSize: 14,
     fontWeight: FontWeight.w600,
@@ -152,7 +166,7 @@ class AppScaffold extends StatelessWidget {
               if (trailing != null)
                 Positioned(
                   top: 0,
-                  left: showBack ? 60 : 22,
+                  left: 22,
                   right: 22,
                   child: Row(
                     mainAxisSize: MainAxisSize.max,
@@ -264,8 +278,8 @@ class AppTextField extends StatelessWidget {
             keyboardType: keyboardType,
             obscureText: obscureText,
             autocorrect: !obscureText,
-            cursorColor: AppColors.accent,
             enableSuggestions: !obscureText,
+            cursorColor: AppColors.accent,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
             decoration: const BoxDecoration(color: CupertinoColors.transparent),
             style: const TextStyle(fontSize: 16, color: AppColors.textPrimary),
@@ -299,11 +313,11 @@ class AppPrimaryButton extends StatelessWidget {
       child: Container(
         width: double.infinity,
         padding: const EdgeInsets.symmetric(vertical: 18),
+        alignment: Alignment.center,
         decoration: BoxDecoration(
           color: AppColors.accent,
           borderRadius: BorderRadius.circular(20),
         ),
-        alignment: Alignment.center,
         child: Row(
           mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,
@@ -341,12 +355,12 @@ class AppSecondaryButton extends StatelessWidget {
       child: Container(
         width: double.infinity,
         padding: const EdgeInsets.symmetric(vertical: 18),
+        alignment: Alignment.center,
         decoration: BoxDecoration(
           color: AppColors.backgroundwhite,
           borderRadius: BorderRadius.circular(20),
           border: Border.all(color: AppColors.border, width: 1.5),
         ),
-        alignment: Alignment.center,
         child: Text(
           text,
           style: const TextStyle(

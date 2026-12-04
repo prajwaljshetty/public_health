@@ -21,6 +21,9 @@ import 'package:public_health/Services/API/Workers/api_service.dart';
 // Profile :
 import 'package:public_health/App/Workers/profile.dart';
 
+// Notification Page ;
+import 'package:public_health/App/Household/notification.dart';
+
 // Map :
 import 'package:public_health/App/Workers/Map/map.dart';
 
@@ -34,6 +37,9 @@ import 'package:geolocator/geolocator.dart';
 import 'package:provider/provider.dart';
 import 'package:public_health/Providers/User/user.dart';
 import 'package:public_health/Providers/Navigation/location.dart';
+
+// Logger :
+import 'package:public_health/Services/Logger/logger.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -52,9 +58,10 @@ class _HomePageState extends State<HomePage> {
   }
 
   Future<void> _connectPickups() async {
-    final userprovider = context.read<UserProvider>();
+    final userProvider = context.read<UserProvider>();
+    final locationProvider = context.read<LocationProvider>();
 
-    final channel = await ApiService.pickupsStream(userprovider: userprovider);
+    final channel = await ApiService.pickupsStream(userprovider: userProvider);
 
     if (!mounted) {
       channel?.sink.close();
@@ -65,14 +72,29 @@ class _HomePageState extends State<HomePage> {
       setState(() {
         _pickupStream = null;
       });
-      return;
+    } else {
+      setState(() {
+        _pickupStream = channel.stream;
+      });
     }
 
-    setState(() {
-      _pickupStream = channel.stream;
-    });
+    await locationProvider.startStreaming();
 
-    await context.read<LocationProvider>().startStreaming();
+    if (!mounted) return;
+
+    Logger.instance.start(
+      interval: const Duration(minutes: 1),
+      callback: () async {
+        final position = locationProvider.position;
+
+        if (position == null) return;
+
+        await ApiService.logCoordinates(
+          userprovider: userProvider,
+          coordinates: position,
+        );
+      },
+    );
   }
 
   @override
@@ -100,7 +122,7 @@ class _HomePageState extends State<HomePage> {
         LanguageSwitcher(),
         const Spacer(),
         AppIcon(
-          icon: CupertinoIcons.cube_box_fill,
+          icon: CupertinoIcons.cube_box,
           onClick: () {
             Navigator.push(
               context,
@@ -110,7 +132,15 @@ class _HomePageState extends State<HomePage> {
         ),
         SizedBox(width: 10),
         AppIcon(
-          icon: CupertinoIcons.person_fill,
+          icon: CupertinoIcons.bell,
+          onClick: () {
+            Navigator.of(context)
+                .push(CupertinoPageRoute(builder: (_) => NotificationsPage()));
+          },
+        ),
+        SizedBox(width: 10),
+        AppIcon(
+          icon: CupertinoIcons.person,
           onClick: () {
             Navigator.push(
               context,

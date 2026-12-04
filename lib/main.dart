@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 
 // Language :
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:public_health/firebase_options.dart';
 import 'package:public_health/l10n/app_localizations.dart';
 import 'package:public_health/locale_controller.dart';
 
@@ -18,12 +19,21 @@ import 'package:public_health/Providers/Household/requestpickup.dart';
 import 'package:public_health/Providers/Navigation/location.dart';
 import 'package:public_health/Providers/Navigation/navigation.dart';
 
+// Notifications :
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:public_health/Services/Notifications/notifications.dart';
+
 // Map :
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 import 'package:public_health/config/mapbox_config.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+
+  FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
 
   await localeController.load();
 
@@ -40,6 +50,10 @@ void main() async {
       child: const MyApp(),
     ),
   );
+
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    NotificationService.initialize();
+  });
 }
 
 class MyApp extends StatelessWidget {

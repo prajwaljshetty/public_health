@@ -192,6 +192,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get unableToLoadAccount => 'Couldn\'t load your account.';
 
   @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get notificationsSubtitle =>
+      'Stay updated with your household activity.';
+
+  @override
+  String get markAllRead => 'Mark all read';
+
+  @override
+  String get all => 'All';
+
+  @override
+  String get unread => 'Unread';
+
+  @override
+  String get allCaughtUp => 'All caught up!';
+
+  @override
+  String get noUnreadNotifications => 'You have no unread notifications.';
+
+  @override
+  String get noNotifications => 'You have no notifications yet.';
+
+  @override
   String get walletTitle => 'Wallet';
 
   @override

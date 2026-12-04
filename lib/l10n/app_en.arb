@@ -63,6 +63,15 @@
   "points": "Points",
   "unableToLoadAccount": "Couldn't load your account.",
 
+  "notificationsTitle": "Notifications",
+  "notificationsSubtitle": "Stay updated with your household activity.",
+  "markAllRead": "Mark all read",
+  "all": "All",
+  "unread": "Unread",
+  "allCaughtUp": "All caught up!",
+  "noUnreadNotifications": "You have no unread notifications.",
+  "noNotifications": "You have no notifications yet.",
+
   "walletTitle": "Wallet",
   "walletSubtitle": "Your points and rewards in one place.",
   "walletTotalBalance": "Total Points",

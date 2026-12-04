@@ -63,6 +63,15 @@
   "points": "ಅಂಕಗಳು",
   "unableToLoadAccount": "ಖಾತೆ ವಿವರಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಆಗಲಿಲ್ಲ.",
 
+  "notificationsTitle": "ಅಧಿಸೂಚನೆಗಳು",
+  "notificationsSubtitle": "ನಿಮ್ಮ ಮನೆಯ ಚಟುವಟಿಕೆಗಳ ಕುರಿತು ಮಾಹಿತಿ ಪಡೆಯಿರಿ.",
+  "markAllRead": "ಎಲ್ಲವನ್ನೂ ಓದಿದಂತೆ ಗುರುತಿಸಿ",
+  "all": "ಎಲ್ಲಾ",
+  "unread": "ಓದದಿರುವವು",
+  "allCaughtUp": "ಎಲ್ಲವನ್ನೂ ನೋಡಿದ್ದೀರಿ!",
+  "noUnreadNotifications": "ಓದದ ಅಧಿಸೂಚನೆಗಳಿಲ್ಲ.",
+  "noNotifications": "ಇನ್ನೂ ಯಾವುದೇ ಅಧಿಸೂಚನೆಗಳಿಲ್ಲ.",
+
   "walletTitle": "ವಾಲೆಟ್",
   "walletSubtitle": "ನಿಮ್ಮ ಅಂಕಗಳು ಮತ್ತು ಬಹುಮಾನಗಳು ಒಂದೇ ಕಡೆ.",
   "walletTotalBalance": "ಒಟ್ಟು ಅಂಕಗಳು",

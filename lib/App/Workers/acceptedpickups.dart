@@ -417,8 +417,9 @@ class _AcceptedPickupsPageState extends State<AcceptedPickupsPage> {
       showBack: true,
 
       trailing: [
-        LanguageSwitcher(),
         const Spacer(),
+        LanguageSwitcher(),
+        SizedBox(width: 10),
         AppIcon(
           icon: CupertinoIcons.person_fill,
           onClick: () {

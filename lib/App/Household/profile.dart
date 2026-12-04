@@ -3,8 +3,9 @@ import 'package:flutter/cupertino.dart';
 // Language
 import 'package:public_health/l10n/app_localizations.dart';
 
-// Theme :
+// Theme
 import 'package:public_health/Theme/theme.dart';
+import 'package:public_health/Language/language_switcher.dart';
 
 // Provider :
 import 'package:provider/provider.dart';
@@ -22,6 +23,7 @@ class ProfilePage extends StatelessWidget {
     final userProvider = Provider.of<UserProvider>(context);
 
     return AppScaffold(
+      trailing: [Spacer(), LanguageSwitcher()],
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
