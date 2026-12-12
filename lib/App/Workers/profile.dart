@@ -123,7 +123,6 @@ class _ProfileOption extends StatelessWidget {
   }
 }
 
-/// Worker ID Card :
 class WorkerIdCard extends StatelessWidget {
   const WorkerIdCard({super.key, required this.userProvider});
 
