@@ -15,6 +15,7 @@ class ApiService {
   static const String webSocketBaseUrl = 'ws://192.168.1.4:8000';
 
   static WebSocketChannel? pickupChannel;
+  static WebSocketChannel? activityChannel;
 
   static Future<Map<String, dynamic>> _apiRequest({
     required String method,
@@ -240,6 +241,32 @@ class ApiService {
     }
   }
 
+  static Future<WebSocketChannel?> workerActivityStream({
+    required UserProvider userprovider,
+  }) async {
+    try {
+      final accessToken = userprovider.accesstoken;
+
+      if (accessToken == null || accessToken.isEmpty) {
+        return null;
+      }
+
+      final channel = WebSocketChannel.connect(
+        Uri.parse('$webSocketBaseUrl/worker/activity'),
+      );
+
+      await channel.ready;
+
+      channel.sink.add(accessToken);
+
+      activityChannel = channel;
+
+      return channel;
+    } catch (error) {
+      return null;
+    }
+  }
+
   static Future<Map<String, dynamic>> acceptpickup({
     required String pickupid,
     required UserProvider userprovider,
@@ -388,7 +415,12 @@ class ApiService {
 
   static void disconnect() {
     pickupChannel?.sink.add('logout');
+    activityChannel?.sink.add('logout');
+
     pickupChannel?.sink.close();
+    activityChannel?.sink.close();
+
     pickupChannel = null;
+    activityChannel = null;
   }
 }

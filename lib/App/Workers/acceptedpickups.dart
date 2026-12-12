@@ -1,9 +1,5 @@
 import 'package:flutter/cupertino.dart';
 
-// Provider
-import 'package:provider/provider.dart';
-import 'package:public_health/Providers/User/user.dart';
-
 // Theme
 import 'package:public_health/Theme/theme.dart';
 import 'package:public_health/Language/language_switcher.dart';
@@ -30,6 +26,8 @@ import 'package:public_health/App/Workers/Map/map.dart';
 import 'package:geolocator/geolocator.dart';
 
 // Provider
+import 'package:provider/provider.dart';
+import 'package:public_health/Providers/User/user.dart';
 import 'package:public_health/Providers/Navigation/location.dart';
 
 // Services

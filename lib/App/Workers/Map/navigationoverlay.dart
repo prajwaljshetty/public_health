@@ -99,89 +99,98 @@ class NavigationBanner extends StatelessWidget {
               ? step!.instruction
               : l10n.continueOnRoute);
 
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 15),
-      decoration: BoxDecoration(
-        color: AppColors.accent,
-        borderRadius: BorderRadius.circular(22),
-        boxShadow: [
-          BoxShadow(
-            color: CupertinoColors.black.withAlpha(35),
-            blurRadius: 18,
-            offset: const Offset(0, 7),
-          ),
-        ],
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 52,
-            height: 52,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: CupertinoColors.white.withAlpha(28),
-              borderRadius: BorderRadius.circular(15),
+    return AnimatedSize(
+      duration: const Duration(milliseconds: 450),
+      curve: Curves.easeInOutCubic,
+      alignment: Alignment.topCenter,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 450),
+        curve: Curves.easeInOutCubic,
+        width: double.infinity,
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 15),
+        decoration: BoxDecoration(
+          color: AppColors.accent,
+          borderRadius: BorderRadius.circular(22),
+          boxShadow: [
+            BoxShadow(
+              color: CupertinoColors.black.withAlpha(35),
+              blurRadius: 18,
+              offset: const Offset(0, 7),
             ),
-            child: isRerouting
-                ? const CupertinoActivityIndicator(color: CupertinoColors.white)
-                : Icon(
-                    isArrived
-                        ? CupertinoIcons.flag_fill
-                        : maneuverIcon(
-                            step?.type ?? 'continue',
-                            step?.modifier,
-                          ),
-                    color: CupertinoColors.white,
-                    size: 29,
-                  ),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  isRerouting
-                      ? l10n.findingNewRoute
-                      : isArrived
-                      ? l10n.destinationReached
-                      : formatManeuverDistance(distanceToManeuver),
-                  style: const TextStyle(
-                    color: CupertinoColors.white,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  instruction,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: CupertinoColors.white,
-                    fontSize: 17,
-                    height: 1.2,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                if (!isArrived && (step?.roadName ?? '').isNotEmpty) ...[
-                  const SizedBox(height: 3),
+          ],
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 52,
+              height: 52,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: CupertinoColors.white.withAlpha(28),
+                borderRadius: BorderRadius.circular(15),
+              ),
+              child: isRerouting
+                  ? const CupertinoActivityIndicator(
+                      color: CupertinoColors.white,
+                    )
+                  : Icon(
+                      isArrived
+                          ? CupertinoIcons.flag_fill
+                          : maneuverIcon(
+                              step?.type ?? 'continue',
+                              step?.modifier,
+                            ),
+                      color: CupertinoColors.white,
+                      size: 29,
+                    ),
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
                   Text(
-                    step!.roadName,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      color: CupertinoColors.white.withAlpha(205),
-                      fontSize: 12,
+                    isRerouting
+                        ? l10n.findingNewRoute
+                        : isArrived
+                        ? l10n.destinationReached
+                        : formatManeuverDistance(distanceToManeuver),
+                    style: const TextStyle(
+                      color: CupertinoColors.white,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
                     ),
                   ),
+                  const SizedBox(height: 4),
+                  Text(
+                    instruction,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      color: CupertinoColors.white,
+                      fontSize: 17,
+                      height: 1.2,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  if (!isArrived && (step?.roadName ?? '').isNotEmpty) ...[
+                    const SizedBox(height: 3),
+                    Text(
+                      step!.roadName,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: CupertinoColors.white.withAlpha(205),
+                        fontSize: 12,
+                      ),
+                    ),
+                  ],
                 ],
-              ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -267,13 +276,13 @@ class NavigationBottomBar extends StatelessWidget {
             width: double.infinity,
             child: CupertinoButton(
               padding: const EdgeInsets.symmetric(vertical: 13),
-              color: CupertinoColors.destructiveRed,
+              color: AppColors.red,
               borderRadius: BorderRadius.circular(14),
               onPressed: onEnd,
               child: Text(
                 l10n.endNavigation,
                 style: const TextStyle(
-                  color: CupertinoColors.white,
+                  color: AppColors.backgroundwhite,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -319,7 +328,7 @@ class RecenterButton extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppColors.backgroundwhite,
           border: BoxBorder.all(width: 1),
-          shape: BoxShape.circle,
+          borderRadius: BorderRadius.circular(16),
           boxShadow: [
             BoxShadow(
               color: CupertinoColors.black.withAlpha(28),

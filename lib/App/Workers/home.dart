@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 
+import 'dart:async';
 import 'dart:convert';
 
 // Theme :
@@ -22,7 +23,7 @@ import 'package:public_health/Services/API/Workers/api_service.dart';
 import 'package:public_health/App/Workers/profile.dart';
 
 // Notification Page ;
-import 'package:public_health/App/Household/notification.dart';
+import 'package:public_health/App/Workers/Notifications/notification.dart';
 
 // Map :
 import 'package:public_health/App/Workers/Map/map.dart';
@@ -50,6 +51,7 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   Stream? _pickupStream;
+  StreamSubscription? _activitySubscription;
 
   @override
   void initState() {
@@ -82,19 +84,40 @@ class _HomePageState extends State<HomePage> {
 
     if (!mounted) return;
 
-    Logger.instance.start(
-      interval: const Duration(minutes: 1),
-      callback: () async {
-        final position = locationProvider.position;
+    await _connectWorkerActivity();
+  }
 
-        if (position == null) return;
+  Future<void> _connectWorkerActivity() async {
+    final userProvider = context.read<UserProvider>();
+    final locationProvider = context.read<LocationProvider>();
 
-        await ApiService.logCoordinates(
-          userprovider: userProvider,
-          coordinates: position,
-        );
-      },
+    final channel = await ApiService.workerActivityStream(
+      userprovider: userProvider,
     );
+
+    if (!mounted || channel == null) return;
+
+    _activitySubscription = channel.stream.listen((event) {
+      final data = jsonDecode(event as String);
+
+      if (data['event'] == 'activity_changed') {
+        final int interval = data['interval_seconds'];
+
+        Logger.instance.start(
+          interval: Duration(seconds: interval),
+          callback: () async {
+            final position = locationProvider.position;
+
+            if (position == null) return;
+
+            await ApiService.logCoordinates(
+              userprovider: userProvider,
+              coordinates: position,
+            );
+          },
+        );
+      }
+    });
   }
 
   @override

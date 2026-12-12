@@ -326,6 +326,8 @@ class _MapPageState extends State<MapPage> {
         _isMapReady = true;
       });
 
+      if (widget.mode == MapViewMode.accepted) return;
+
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
         _showPickupModal(widget.mode);
@@ -1347,7 +1349,7 @@ class _MapPageState extends State<MapPage> {
           textAlign: TextAlign.center,
           style: const TextStyle(
             fontSize: 13,
-            color: CupertinoColors.systemRed,
+            color: AppColors.red,
             fontWeight: FontWeight.w500,
           ),
         ),
@@ -1691,7 +1693,7 @@ class _MapPageState extends State<MapPage> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(icon, color: CupertinoColors.white, size: 17),
+          Icon(icon, color: AppColors.backgroundwhite, size: 17),
           const SizedBox(width: 8),
           Flexible(
             child: Text(
@@ -1699,7 +1701,7 @@ class _MapPageState extends State<MapPage> {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: const TextStyle(
-                color: CupertinoColors.white,
+                color: AppColors.backgroundwhite,
                 fontWeight: FontWeight.w600,
                 fontSize: 16,
               ),

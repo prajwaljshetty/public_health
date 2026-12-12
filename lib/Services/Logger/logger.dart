@@ -7,17 +7,26 @@ class Logger {
 
   Timer? _timer;
   bool _isLogging = false;
+  bool _isExecuting = false;
 
   void start({
     required Duration interval,
     required Future<void> Function() callback,
   }) {
-    if (_isLogging) return;
+    stop();
 
     _isLogging = true;
 
     _timer = Timer.periodic(interval, (timer) async {
-      await callback();
+      if (_isExecuting || !_isLogging) return;
+
+      _isExecuting = true;
+
+      try {
+        await callback();
+      } finally {
+        _isExecuting = false;
+      }
     });
   }
 

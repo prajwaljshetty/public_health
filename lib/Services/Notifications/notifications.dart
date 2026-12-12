@@ -162,3 +162,73 @@ class NotificationService {
     );
   }
 }
+
+enum NotificationType { reward, pickup, request, collect, system }
+
+class NotificationLanguage {
+  final String title;
+  final String description;
+
+  const NotificationLanguage({required this.title, required this.description});
+
+  factory NotificationLanguage.fromMap(Map<dynamic, dynamic> data) {
+    return NotificationLanguage(
+      title: data['title']?.toString() ?? '',
+      description: data['description']?.toString() ?? '',
+    );
+  }
+
+  Map<String, dynamic> toMap() {
+    return {'title': title, 'description': description};
+  }
+}
+
+class AppNotification {
+  final String id;
+  final int createdAt;
+  final String section;
+  final NotificationType type;
+  final Map<String, NotificationLanguage> language;
+
+  bool isRead;
+
+  AppNotification({
+    required this.id,
+    required this.createdAt,
+    required this.section,
+    required this.type,
+    required this.language,
+    this.isRead = false,
+  });
+
+  factory AppNotification.fromMap(String id, Map<dynamic, dynamic> data) {
+    final languageData = Map<String, dynamic>.from(data['language'] ?? {});
+
+    return AppNotification(
+      id: id,
+      createdAt: (data['created_at'] as num?)?.toInt() ?? 0,
+      section: data['section']?.toString() ?? '',
+      type: NotificationType.values.firstWhere(
+        (value) => value.name == data['type'],
+        orElse: () => NotificationType.system,
+      ),
+      language: languageData.map(
+        (key, value) => MapEntry(
+          key,
+          NotificationLanguage.fromMap(Map<dynamic, dynamic>.from(value)),
+        ),
+      ),
+      isRead: data['is_read'] == true,
+    );
+  }
+
+  Map<String, dynamic> toMap() {
+    return {
+      'created_at': createdAt,
+      'section': section,
+      'type': type.name,
+      'language': language.map((key, value) => MapEntry(key, value.toMap())),
+      'is_read': isRead,
+    };
+  }
+}

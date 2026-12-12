@@ -20,7 +20,7 @@ import 'package:public_health/l10n/app_localizations.dart';
 import 'package:public_health/App/Household/Pickup%20Request%20Flow/location.dart';
 
 // Notification Page ;
-import 'package:public_health/App/Household/notification.dart';
+import 'package:public_health/App/Household/Notification/notification.dart';
 
 // Wallet Page ;
 import 'package:public_health/App/Household/wallet.dart';

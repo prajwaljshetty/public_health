@@ -425,3 +425,78 @@ class AppIcon extends StatelessWidget {
     );
   }
 }
+
+class EnvelopePainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final envelopeRect = RRect.fromRectAndRadius(
+      Rect.fromLTWH(0, 0, size.width, size.height),
+      const Radius.circular(12),
+    );
+
+    final envelopePaint = Paint()
+      ..color = AppColors.accent
+      ..style = PaintingStyle.fill;
+
+    final borderPaint = Paint()
+      ..color = const Color.fromARGB(44, 0, 0, 0)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2;
+
+    canvas.drawRRect(envelopeRect, envelopePaint);
+    canvas.drawRRect(envelopeRect, borderPaint);
+
+    final foldPaint = Paint()
+      ..color = AppColors.backgroundwhite
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2
+      ..strokeCap = StrokeCap.round;
+
+    final folds = Path()
+      ..moveTo(0, size.height * 0.12)
+      ..lineTo(size.width * 0.5, size.height * 0.85)
+      ..lineTo(size.width, size.height * 0.12);
+
+    canvas.drawPath(folds, foldPaint);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
+
+class DashedLinePainter extends CustomPainter {
+  final Color color;
+
+  const DashedLinePainter({required this.color});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const dashWidth = 7.0;
+    const gap = 10.0;
+    final dashCount = ((size.width + gap) / (dashWidth + gap)).floor();
+
+    final totalWidth = dashCount * dashWidth + (dashCount - 1) * gap;
+    final startX = (size.width - totalWidth) / 2;
+
+    final paint = Paint()
+      ..color = color
+      ..style = PaintingStyle.fill;
+
+    for (int i = 0; i < dashCount; i++) {
+      final left = startX + i * (dashWidth + gap);
+
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromLTWH(left, 0, dashWidth, size.height),
+          Radius.circular(size.height / 2),
+        ),
+        paint,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant DashedLinePainter oldDelegate) {
+    return oldDelegate.color != color;
+  }
+}
