@@ -11,22 +11,22 @@ import 'package:public_health/assetmaper.dart';
 import 'package:lottie/lottie.dart';
 
 // Profile :
-import 'package:public_health/App/Household/profile.dart';
+import 'package:public_health/App/Household/Profile/profile.dart';
 
 // Language
 import 'package:public_health/l10n/app_localizations.dart';
 
 // Request Flow Pages
-import 'package:public_health/App/Household/Pickup%20Request%20Flow/location.dart';
+import 'package:public_health/App/Household/Pickup/Pickup%20Request%20Flow/location.dart';
 
 // Notification Page ;
 import 'package:public_health/App/Household/Notification/notification.dart';
 
 // Wallet Page ;
-import 'package:public_health/App/Household/wallet.dart';
+import 'package:public_health/App/Household/Wallet/wallet.dart';
 
 // QR code Page ;
-import 'package:public_health/App/Household/Pickupqr.dart';
+import 'package:public_health/App/Household/Pickup/pickupqr.dart';
 
 // Provider :
 import 'package:provider/provider.dart';

@@ -26,7 +26,9 @@ import 'package:public_health/Services/Notifications/notifications.dart';
 
 // Map :
 import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
-import 'package:public_health/config/mapbox_config.dart';
+
+// App Configurations :
+import 'package:public_health/config/app_config.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -37,7 +39,7 @@ void main() async {
 
   await localeController.load();
 
-  MapboxOptions.setAccessToken(MapboxConfig.accessToken);
+  MapboxOptions.setAccessToken(AppConfig.accessToken);
 
   runApp(
     MultiProvider(
@@ -47,13 +49,19 @@ void main() async {
         ChangeNotifierProvider(create: (_) => LocationProvider()),
         ChangeNotifierProvider(create: (_) => NavigationProvider()),
       ],
-      child: const MyApp(),
+      child: Builder(
+        builder: (context) {
+          final userProvider = context.read<UserProvider>();
+
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            NotificationService.initialize(userProvider);
+          });
+
+          return const MyApp();
+        },
+      ),
     ),
   );
-
-  WidgetsBinding.instance.addPostFrameCallback((_) {
-    NotificationService.initialize();
-  });
 }
 
 class MyApp extends StatelessWidget {

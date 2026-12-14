@@ -13,7 +13,7 @@ import 'package:lottie/lottie.dart';
 import 'package:public_health/l10n/app_localizations.dart';
 
 // Page :
-import 'package:public_health/App/Household/Pickup%20Request%20Flow/questionnaire.dart';
+import 'package:public_health/App/Household/Pickup/Pickup%20Request%20Flow/questionnaire.dart';
 
 // Location :
 import 'package:geolocator/geolocator.dart';

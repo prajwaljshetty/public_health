@@ -1,15 +1,25 @@
+import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:firebase_core/firebase_core.dart';
+
+// Firebase Messaging
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:public_health/firebase_options.dart';
 
+// Provider
+import 'package:public_health/Providers/User/user.dart';
+
+// API
+import 'package:public_health/Services/API/Household/api_service.dart'
+    as household;
+import 'package:public_health/Services/API/Workers/api_service.dart' as worker;
+
 @pragma('vm:entry-point')
 Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-
-  print('Background notification: ${message.messageId}');
 }
 
 class NotificationService {
@@ -28,29 +38,17 @@ class NotificationService {
   static bool _initialized = false;
   static bool _listenersInitialized = false;
 
-  static Future<void> initialize() async {
-    print('========== NOTIFICATION INITIALIZATION STARTED ==========');
+  static StreamSubscription<String>? _tokenRefreshSubscription;
 
-    if (_initialized) {
-      print('Notification service already initialized.');
-      return;
-    }
+  static Future<void> initialize(UserProvider userProvider) async {
+    if (_initialized) return;
 
-    // 1. Request permission.
-    print('STEP 1: Requesting notification permission...');
-
-    final permission = await _messaging.requestPermission(
+    await _messaging.requestPermission(
       alert: true,
       badge: true,
       sound: true,
       provisional: false,
     );
-
-    print('Permission: ${permission.authorizationStatus}');
-    print('Platform: ${Platform.operatingSystem}');
-
-    // 2. Initialize local notifications.
-    print('STEP 2: Initializing local notifications...');
 
     const settings = InitializationSettings(
       android: AndroidInitializationSettings('@mipmap/ic_launcher'),
@@ -63,47 +61,24 @@ class NotificationService {
 
     await _localNotifications.initialize(settings: settings);
 
-    print('Local notifications initialized.');
-
-    // 3. Android notification channel.
-    print('STEP 3: Configuring notification channel...');
-
     await _localNotifications
         .resolvePlatformSpecificImplementation<
           AndroidFlutterLocalNotificationsPlugin
         >()
         ?.createNotificationChannel(_channel);
 
-    // 4. Register listeners.
     if (!_listenersInitialized) {
-      print('STEP 4: Registering notification listeners...');
+      FirebaseMessaging.onMessage.listen(_showNotification);
 
-      FirebaseMessaging.onMessage.listen((message) {
-        print('Foreground notification: ${message.messageId}');
-        _showNotification(message);
-      });
+      FirebaseMessaging.onMessageOpenedApp.listen((message) {});
 
-      FirebaseMessaging.onMessageOpenedApp.listen((message) {
-        print('Notification tapped: ${message.data}');
-      });
-
-      final initialMessage = await _messaging.getInitialMessage();
-
-      if (initialMessage != null) {
-        print('Initial message: ${initialMessage.data}');
-      }
-
-      _messaging.onTokenRefresh.listen((token) {
-        print('FCM Token refreshed: $token');
-      });
+      await _messaging.getInitialMessage();
 
       _listenersInitialized = true;
     }
 
-    // 5. APNs registration.
+    // Wait for APNS token on iOS
     if (Platform.isIOS) {
-      print('STEP 5: Checking APNs token...');
-
       String? apnsToken;
 
       for (int attempt = 1; attempt <= 10; attempt++) {
@@ -111,29 +86,58 @@ class NotificationService {
 
         if (apnsToken != null) break;
 
-        print('Waiting for APNs token: $attempt/10');
-
         await Future.delayed(const Duration(seconds: 1));
       }
 
-      if (apnsToken == null) {
-        print('ERROR: APNs token unavailable.');
-        return;
-      }
-
-      print('APNs Token received: $apnsToken');
+      if (apnsToken == null) return;
     }
 
-    // 6. FCM registration.
-    print('STEP 6: Requesting FCM token...');
+    final deviceId = await userProvider.getDeviceId();
+
+    final platform = Platform.isIOS ? 'ios' : 'android';
+    _tokenRefreshSubscription ??= _messaging.onTokenRefresh.listen((
+      token,
+    ) async {
+      try {
+        await userProvider.setDeviceConfig(
+          fcmtoken: token,
+          deviceid: deviceId,
+          platform: platform,
+        );
+
+        await syncDeviceRegistration(userProvider);
+      } catch (e) {
+        debugPrint('FCM token refresh failed: $e');
+      }
+    });
 
     final fcmToken = await _messaging.getToken();
 
-    print('FCM Token: $fcmToken');
+    if (fcmToken != null) {
+      await userProvider.setDeviceConfig(
+        fcmtoken: fcmToken,
+        deviceid: deviceId,
+        platform: platform,
+      );
+
+      await syncDeviceRegistration(userProvider);
+    }
 
     _initialized = true;
+  }
 
-    print('========== NOTIFICATION INITIALIZATION COMPLETED ==========');
+  static Future<void> syncDeviceRegistration(UserProvider userProvider) async {
+    if (!userProvider.isLoggedIn) return;
+
+    try {
+      if (userProvider.role == 'household') {
+        await household.ApiService.registerDevice(userprovider: userProvider);
+      } else if (userProvider.role == 'worker') {
+        await worker.ApiService.registerDevice(userprovider: userProvider);
+      }
+    } catch (e) {
+      debugPrint('Device registration failed: $e');
+    }
   }
 
   static Future<void> _showNotification(RemoteMessage message) async {

@@ -2,12 +2,12 @@ import 'dart:convert';
 
 // HTTP :
 import 'package:http/http.dart' as http;
-import 'package:public_health/Config/mapbox_config.dart';
 
-// Language
+// App Configurations :
+import 'package:public_health/config/app_config.dart';
 
 class DirectionsService {
-  static const String _baseUrl = 'https://api.mapbox.com/directions/v5/mapbox';
+  static const String _baseUrl = AppConfig.mapboxDirectionBaseUrl;
 
   Future<DirectionsRoute> getRoute({
     required String languageCode,
@@ -21,7 +21,7 @@ class DirectionsService {
 
     final uri = Uri.parse('$_baseUrl/driving-traffic/$coordinates').replace(
       queryParameters: {
-        'access_token': MapboxConfig.accessToken,
+        'access_token': AppConfig.accessToken,
         'steps': 'true',
         'geometries': 'geojson',
         'overview': 'full',

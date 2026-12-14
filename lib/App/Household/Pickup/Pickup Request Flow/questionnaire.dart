@@ -7,7 +7,7 @@ import 'package:public_health/Theme/theme.dart';
 import 'package:public_health/l10n/app_localizations.dart';
 
 // Pickup Confirmation :
-import 'package:public_health/App/Household/Pickup%20Request%20Flow/pickuprequestconfirmation.dart';
+import 'package:public_health/App/Household/Pickup/Pickup%20Request%20Flow/pickuprequestconfirmation.dart';
 
 // Provider :
 import 'package:provider/provider.dart';

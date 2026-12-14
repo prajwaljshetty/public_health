@@ -1,5 +1,8 @@
 import 'dart:convert';
 
+// App Configurations :
+import 'package:public_health/config/app_config.dart';
+
 // HTTP
 import 'package:http/http.dart' as http;
 
@@ -11,9 +14,6 @@ import 'package:public_health/Providers/User/user.dart';
 import 'package:public_health/Providers/Household/requestpickup.dart';
 
 class ApiService {
-  static const String httpBaseUrl = 'http://192.168.1.4:8000';
-  static const String webSocketBaseUrl = 'ws://192.168.1.4:8000';
-
   static WebSocketChannel? pickupStatusChannel;
 
   static Future<Map<String, dynamic>> _apiRequest({
@@ -34,7 +34,7 @@ class ApiService {
         };
       }
 
-      final uri = Uri.parse('$httpBaseUrl$path')
+      final uri = Uri.parse('${AppConfig.httpBaseUrl}$path')
           .replace(queryParameters: queryParameters);
 
       Future<http.Response> sendRequest(String token) {
@@ -134,7 +134,7 @@ class ApiService {
     required String password,
     required UserProvider userprovider,
   }) async {
-    final endpoint = '$httpBaseUrl/household/create';
+    final endpoint = '${AppConfig.httpBaseUrl}/household/create';
 
     final response = await http.post(
       Uri.parse(endpoint),
@@ -155,6 +155,8 @@ class ApiService {
         accesstoken: data['access_token'] as String,
         refreshtoken: data['refresh_token'] as String,
       );
+
+      await registerDevice(userprovider: userprovider);
     }
 
     return {
@@ -168,7 +170,7 @@ class ApiService {
     required String password,
     required UserProvider userprovider,
   }) async {
-    final endpoint = '$httpBaseUrl/household/login';
+    final endpoint = '${AppConfig.httpBaseUrl}/household/login';
 
     try {
       final response = await http.post(
@@ -188,6 +190,8 @@ class ApiService {
           accesstoken: data['access_token'] as String,
           refreshtoken: data['refresh_token'] as String,
         );
+
+        await registerDevice(userprovider: userprovider);
 
         return {'status': true, 'user_id': data['user_id']};
       }
@@ -209,11 +213,50 @@ class ApiService {
     }
   }
 
+  static Future<Map<String, dynamic>> registerDevice({
+    required UserProvider userprovider,
+  }) async {
+    final deviceId = await userprovider.getDeviceId();
+
+    final deviceConfig = userprovider.deviceConfig;
+
+    final fcmToken = deviceConfig['fcm_token'];
+    final platform = deviceConfig['platform'];
+
+    if (fcmToken == null || fcmToken.isEmpty) {
+      return {'status': false, 'code': 'FCM_TOKEN_UNAVAILABLE'};
+    }
+
+    return _apiRequest(
+      method: 'POST',
+      path: '/household/notifications/register-device',
+      userprovider: userprovider,
+      body: {
+        'device_id': deviceId,
+        'fcm_token': fcmToken,
+        'platform': platform,
+      },
+    );
+  }
+
+  static Future<Map<String, dynamic>> unregisterDevice({
+    required UserProvider userprovider,
+  }) async {
+    final deviceId = await userprovider.getDeviceId();
+
+    return _apiRequest(
+      method: 'DELETE',
+      path: '/household/notifications/unregister-device',
+      userprovider: userprovider,
+      queryParameters: {'device_id': deviceId},
+    );
+  }
+
   static Future<Map<String, dynamic>> getacesstoken({
     required String refreshtoken,
   }) async {
     final response = await http.post(
-      Uri.parse('$httpBaseUrl/household/refresh'),
+      Uri.parse('${AppConfig.httpBaseUrl}/household/refresh'),
       headers: {'Authorization': 'Bearer $refreshtoken'},
     );
 
@@ -379,7 +422,8 @@ class ApiService {
       return;
     }
 
-    final endpoint = '$webSocketBaseUrl/household/pickup/status/$pickupId';
+    final endpoint =
+        '${AppConfig.webSocketBaseUrl}/household/pickup/status/$pickupId';
 
     try {
       final channel = WebSocketChannel.connect(Uri.parse(endpoint));
@@ -447,36 +491,6 @@ class ApiService {
     return data;
   }
 
-  static Future<Map<String, dynamic>> registerDevice({
-    required UserProvider userprovider,
-    required String deviceId,
-    required String fcmToken,
-    required String platform,
-  }) async {
-    return _apiRequest(
-      method: 'POST',
-      path: '/household/notifications/register-device',
-      userprovider: userprovider,
-      body: {
-        'device_id': deviceId,
-        'fcm_token': fcmToken,
-        'platform': platform,
-      },
-    );
-  }
-
-  static Future<Map<String, dynamic>> unregisterDevice({
-    required UserProvider userprovider,
-    required String deviceId,
-  }) async {
-    return _apiRequest(
-      method: 'DELETE',
-      path: '/household/notifications/unregister-device',
-      userprovider: userprovider,
-      queryParameters: {'device_id': deviceId},
-    );
-  }
-
   static Future<Map<String, dynamic>> getUnreadNotifications({
     required UserProvider userprovider,
   }) async {
@@ -509,7 +523,8 @@ class ApiService {
     );
   }
 
-  static void disconnect() {
+  static Future<void> disconnect({required UserProvider userprovider}) async {
+    await unregisterDevice(userprovider: userprovider);
     pickupStatusChannel?.sink.add('logout');
     pickupStatusChannel?.sink.close();
     pickupStatusChannel = null;

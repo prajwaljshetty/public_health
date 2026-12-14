@@ -15,7 +15,7 @@ import 'package:mapbox_maps_flutter/mapbox_maps_flutter.dart';
 import 'package:public_health/l10n/app_localizations.dart';
 
 // Request Confirmation
-import 'package:public_health/App/Workers/pickupacceptanceconfirmation.dart';
+import 'package:public_health/App/Workers/Pickup/pickupacceptanceconfirmation.dart';
 
 // Assets
 import 'package:public_health/assetmaper.dart';

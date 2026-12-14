@@ -5,7 +5,7 @@ import 'package:public_health/Theme/theme.dart';
 import 'package:public_health/Language/language_switcher.dart';
 
 // Profile
-import 'package:public_health/App/Workers/profile.dart';
+import 'package:public_health/App/Workers/Profile/profile.dart';
 
 // Assets
 import 'package:public_health/assetmaper.dart';
@@ -17,7 +17,7 @@ import 'package:lottie/lottie.dart';
 import 'package:public_health/l10n/app_localizations.dart';
 
 // Pickup Card
-import 'package:public_health/App/Workers/pickupcard.dart';
+import 'package:public_health/App/Workers/Pickup/pickupcard.dart';
 
 // Map
 import 'package:public_health/App/Workers/Map/map.dart';
@@ -192,10 +192,18 @@ class _AcceptedPickupsPageState extends State<AcceptedPickupsPage> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(
-                CupertinoIcons.exclamationmark_circle,
-                size: 46,
-                color: AppColors.textSecondary,
+              Container(
+                width: 72,
+                height: 72,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(22),
+                  border: Border.all(width: 1),
+                ),
+                child: const Icon(
+                  CupertinoIcons.exclamationmark_circle,
+                  size: 30,
+                  color: AppColors.accent,
+                ),
               ),
 
               const SizedBox(height: 16),
@@ -240,10 +248,18 @@ class _AcceptedPickupsPageState extends State<AcceptedPickupsPage> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(
-              CupertinoIcons.cube_box,
-              size: 48,
-              color: AppColors.textSecondary,
+            Container(
+              width: 72,
+              height: 72,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(22),
+                border: Border.all(width: 1),
+              ),
+              child: const Icon(
+                CupertinoIcons.tray,
+                size: 30,
+                color: AppColors.accent,
+              ),
             ),
 
             const SizedBox(height: 16),

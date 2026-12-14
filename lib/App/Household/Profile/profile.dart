@@ -28,97 +28,115 @@ class ProfilePage extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const SizedBox(height: 60),
+
+          // Profile Section
           Container(
             width: double.infinity,
-            padding: const EdgeInsets.all(18),
+            padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
               color: AppColors.backgroundwhite,
-              borderRadius: BorderRadius.circular(24),
+              borderRadius: BorderRadius.circular(22),
               border: Border.all(color: AppColors.border, width: 1.2),
             ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  width: 76,
-                  height: 76,
-                  decoration: BoxDecoration(
-                    color: AppColors.backgroundwhite,
-                    border: Border.all(width: 1),
-                    borderRadius: BorderRadius.circular(18),
-                  ),
-                  child: const Icon(
-                    CupertinoIcons.person,
-                    size: 40,
-                    color: AppColors.accent,
-                  ),
-                ),
-
-                const SizedBox(width: 18),
-
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        userProvider.username ?? '',
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: AppText.cardTitle.copyWith(
-                          fontSize: 20,
-                          fontWeight: FontWeight.w800,
-                          height: 1.2,
-                        ),
+                Row(
+                  children: [
+                    Container(
+                      width: 58,
+                      height: 58,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(color: AppColors.border, width: 1.2),
                       ),
+                      child: const Icon(
+                        CupertinoIcons.person,
+                        size: 29,
+                        color: AppColors.accent,
+                      ),
+                    ),
 
-                      const SizedBox(height: 9),
+                    const SizedBox(width: 16),
 
-                      Row(
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Icon(
-                            CupertinoIcons.phone,
-                            size: 15,
-                            color: AppColors.accent,
-                          ),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: Text(
-                              '+91 ${userProvider.phoneno ?? ''}',
-                              style: AppText.cardSubtitle.copyWith(
-                                fontSize: 14,
-                              ),
+                          Text(
+                            userProvider.username ?? '',
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: AppText.cardTitle.copyWith(
+                              fontSize: 21,
+                              fontWeight: FontWeight.w800,
+                              height: 1.2,
                             ),
+                          ),
+
+                          const SizedBox(height: 8),
+
+                          Row(
+                            children: [
+                              const Icon(
+                                CupertinoIcons.phone,
+                                size: 14,
+                                color: AppColors.accent,
+                              ),
+                              const SizedBox(width: 7),
+                              Expanded(
+                                child: Text(
+                                  '+91 ${userProvider.phoneno ?? ''}',
+                                  style: AppText.cardSubtitle.copyWith(
+                                    fontSize: 14,
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
                         ],
                       ),
+                    ),
+                  ],
+                ),
 
-                      const SizedBox(height: 12),
+                const SizedBox(height: 20),
 
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 11,
-                          vertical: 6,
-                        ),
-                        decoration: BoxDecoration(
-                          color: AppColors.accent,
-                          borderRadius: BorderRadius.circular(10),
-                        ),
-                        child: const Text(
-                          'Household Account',
-                          style: TextStyle(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w700,
-                            color: AppColors.backgroundwhite,
-                          ),
+                Container(height: 1, color: AppColors.border),
+
+                const SizedBox(height: 16),
+
+                Row(
+                  children: [
+                    const Icon(
+                      CupertinoIcons.house,
+                      size: 19,
+                      color: AppColors.accent,
+                    ),
+
+                    const SizedBox(width: 10),
+
+                    Expanded(
+                      child: Text(
+                        l10n.householdAccount,
+                        style: AppText.label.copyWith(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
                         ),
                       ),
-                    ],
-                  ),
+                    ),
+
+                    const Icon(
+                      CupertinoIcons.checkmark_circle_fill,
+                      size: 18,
+                      color: AppColors.accent,
+                    ),
+                  ],
                 ),
               ],
             ),
           ),
+
           const SizedBox(height: 40),
 
           Text(l10n.account, style: AppText.label),

@@ -189,6 +189,28 @@ class AppLocalizationsKn extends AppLocalizations {
   String get unableToLoadAccount => 'ಖಾತೆ ವಿವರಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಆಗಲಿಲ್ಲ.';
 
   @override
+  String get phoneLabel => 'ದೂರವಾಣಿ';
+
+  @override
+  String get verified => 'ಪರಿಶೀಲಿಸಲಾಗಿದೆ';
+
+  @override
+  String get householdAccount => 'ಮನೆಯವರ ಖಾತೆ';
+
+  @override
+  String get workerTagline => 'ಸಂಗ್ರಹಿಸಿ. ಪರಿಶೀಲಿಸಿ. ರಕ್ಷಿಸಿ.';
+
+  @override
+  String get roleLabel => 'ಪಾತ್ರ';
+
+  @override
+  String get workerCardRole => 'ಕಾರ್ಮಿಕ';
+
+  @override
+  String get workerCardDescription =>
+      'ಈ ಕಾರ್ಡ್ ಹೊಂದಿರುವವರು ಅಧಿಕೃತ ತ್ಯಾಜ್ಯ ಸಂಗ್ರಹಣಾ ಕಾರ್ಮಿಕರಾಗಿದ್ದಾರೆ.';
+
+  @override
   String get notificationsTitle => 'ಅಧಿಸೂಚನೆಗಳು';
 
   @override
@@ -314,6 +336,10 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get locationUnavailable => 'ಸ್ಥಳ ಲಭ್ಯವಿಲ್ಲ';
+
+  @override
+  String get locationUnavailableMessage =>
+      'ಸ್ಥಳ ಲಭ್ಯವಿಲ್ಲ. ಮುಂದುವರಿಯಲು ಸ್ಥಳದ ಅನುಮತಿ ಆನ್ ಮಾಡಿ.';
 
   @override
   String get currentLocationUnavailable =>
@@ -617,6 +643,10 @@ class AppLocalizationsKn extends AppLocalizations {
   String get invalidServerResponse => 'ಸರ್ವರ್‌ನಿಂದ ಅಮಾನ್ಯ ಪ್ರತಿಕ್ರಿಯೆ ಬಂದಿದೆ.';
 
   @override
+  String get unexpectedServerResponse =>
+      'ಸರ್ವರ್‌ನಿಂದ ಅನಿರೀಕ್ಷಿತ ಪ್ರತಿಕ್ರಿಯೆ ಬಂದಿದೆ.';
+
+  @override
   String get sessionExpired => 'ಸೆಷನ್ ಅವಧಿ ಮುಗಿದಿದೆ. ಮತ್ತೆ ಸೈನ್ ಇನ್ ಮಾಡಿ.';
 
   @override
@@ -624,4 +654,28 @@ class AppLocalizationsKn extends AppLocalizations {
 
   @override
   String get tryAgain => 'ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ';
+
+  @override
+  String get today => 'ಇಂದು';
+
+  @override
+  String get yesterday => 'ನಿನ್ನೆ';
+
+  @override
+  String get earlier => 'ಹಿಂದೆ';
+
+  @override
+  String todayAt(String time) {
+    return 'ಇಂದು, $time';
+  }
+
+  @override
+  String get notificationLoadError =>
+      'ಅಧಿಸೂಚನೆಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.';
+
+  @override
+  String get unreadFetchError => 'ಓದದ ಅಧಿಸೂಚನೆಗಳನ್ನು ಪಡೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.';
+
+  @override
+  String get readFetchError => 'ಓದಿದ ಅಧಿಸೂಚನೆಗಳನ್ನು ಪಡೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.';
 }

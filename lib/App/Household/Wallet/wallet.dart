@@ -15,7 +15,7 @@ import 'package:public_health/assetmaper.dart';
 import 'package:lottie/lottie.dart';
 
 // Profile
-import 'package:public_health/App/Household/profile.dart';
+import 'package:public_health/App/Household/Profile/profile.dart';
 
 // API
 import 'package:public_health/Services/API/Household/api_service.dart';

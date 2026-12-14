@@ -85,7 +85,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
     return DateTime.fromMillisecondsSinceEpoch(timestamp);
   }
 
-  String _formatNotificationTime(int timestamp) {
+  String _formatNotificationTime(int timestamp, AppLocalizations l10n) {
     final dateTime = _dateFromTimestamp(timestamp);
 
     if (dateTime == null) return '';
@@ -100,24 +100,31 @@ class _NotificationsPageState extends State<NotificationsPage> {
     );
 
     if (notificationDate == today) {
-      return 'Today, ${DateFormat('h:mm a').format(dateTime)}';
+      final time = DateFormat.jm(l10n.localeName).format(dateTime);
+      return l10n.todayAt(time);
     }
 
     if (dateTime.year == now.year) {
-      return DateFormat('d MMM, h:mm a').format(dateTime);
+      return DateFormat('d MMM, h:mm a', l10n.localeName).format(dateTime);
     }
 
-    return DateFormat('d MMM yyyy, h:mm a').format(dateTime);
+    return DateFormat('d MMM yyyy, h:mm a', l10n.localeName).format(dateTime);
   }
 
-  String _sectionFor(AppNotification notification) {
+  String _sectionFor(AppNotification notification, AppLocalizations l10n) {
+    final section = notification.section.trim().toLowerCase();
+
+    if (section == 'today') return l10n.today;
+    if (section == 'yesterday') return l10n.yesterday;
+    if (section == 'earlier') return l10n.earlier;
+
     if (notification.section.isNotEmpty) {
       return notification.section;
     }
 
     final dateTime = _dateFromTimestamp(notification.createdAt);
 
-    if (dateTime == null) return 'Earlier';
+    if (dateTime == null) return l10n.earlier;
 
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
@@ -130,14 +137,16 @@ class _NotificationsPageState extends State<NotificationsPage> {
 
     final difference = today.difference(notificationDate).inDays;
 
-    if (difference == 0) return 'Today';
-    if (difference == 1) return 'Yesterday';
+    if (difference == 0) return l10n.today;
+    if (difference == 1) return l10n.yesterday;
 
-    return DateFormat('d MMM yyyy').format(dateTime);
+    return DateFormat('d MMM yyyy', l10n.localeName).format(dateTime);
   }
 
   Future<void> _loadNotifications() async {
     if (!mounted) return;
+
+    final l10n = AppLocalizations.of(context)!;
 
     setState(() {
       _isLoading = true;
@@ -158,15 +167,11 @@ class _NotificationsPageState extends State<NotificationsPage> {
       final readResult = responses[1];
 
       if (unreadResult['status'] != true) {
-        throw Exception(
-          unreadResult['message'] ?? 'Unable to fetch unread notifications.',
-        );
+        throw Exception(unreadResult['message'] ?? l10n.unreadFetchError);
       }
 
       if (readResult['status'] != true) {
-        throw Exception(
-          readResult['message'] ?? 'Unable to fetch read notifications.',
-        );
+        throw Exception(readResult['message'] ?? l10n.readFetchError);
       }
 
       final unreadData = Map<String, dynamic>.from(
@@ -215,7 +220,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
 
       setState(() {
         _isLoading = false;
-        _errorMessage = 'Unable to load notifications. Please try again.';
+        _errorMessage = l10n.notificationLoadError;
       });
     }
   }
@@ -296,8 +301,11 @@ class _NotificationsPageState extends State<NotificationsPage> {
     );
   }
 
-  Widget _buildNotification(AppNotification notification, String languageCode) {
-    final content = _getLocalizedContent(notification, languageCode);
+  Widget _buildNotification(
+    AppNotification notification,
+    AppLocalizations l10n,
+  ) {
+    final content = _getLocalizedContent(notification, l10n.localeName);
 
     return GestureDetector(
       child: Container(
@@ -345,7 +353,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
                       ),
                       const SizedBox(width: 8),
                       Text(
-                        _formatNotificationTime(notification.createdAt),
+                        _formatNotificationTime(notification.createdAt, l10n),
                         style: AppText.cardSubtitle.copyWith(
                           fontSize: 11,
                           color: AppColors.accent,
@@ -371,7 +379,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
           CupertinoPageRoute(
             builder: (_) => NotificationDetailPage(
               notification: notification,
-              time: _formatNotificationTime(notification.createdAt),
+              time: _formatNotificationTime(notification.createdAt, l10n),
               icondata: _iconFor(notification.type),
             ),
           ),
@@ -394,7 +402,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
     final sections = <String, List<AppNotification>>{};
 
     for (final notification in notifications) {
-      final section = _sectionFor(notification);
+      final section = _sectionFor(notification, l10n);
 
       sections.putIfAbsent(section, () => []).add(notification);
     }
@@ -417,8 +425,7 @@ class _NotificationsPageState extends State<NotificationsPage> {
               ),
               const SizedBox(height: 12),
               ...entry.value.map(
-                (notification) =>
-                    _buildNotification(notification, l10n.localeName),
+                (notification) => _buildNotification(notification, l10n),
               ),
               const SizedBox(height: 6),
             ],

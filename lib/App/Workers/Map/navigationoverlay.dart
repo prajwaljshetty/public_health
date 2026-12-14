@@ -109,7 +109,7 @@ class NavigationBanner extends StatelessWidget {
         width: double.infinity,
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 15),
         decoration: BoxDecoration(
-          color: AppColors.accent,
+          color: AppColors.backgroundwhite,
           borderRadius: BorderRadius.circular(22),
           boxShadow: [
             BoxShadow(
@@ -128,6 +128,7 @@ class NavigationBanner extends StatelessWidget {
               decoration: BoxDecoration(
                 color: CupertinoColors.white.withAlpha(28),
                 borderRadius: BorderRadius.circular(15),
+                border: BoxBorder.all(width: 1),
               ),
               child: isRerouting
                   ? const CupertinoActivityIndicator(
@@ -140,7 +141,7 @@ class NavigationBanner extends StatelessWidget {
                               step?.type ?? 'continue',
                               step?.modifier,
                             ),
-                      color: CupertinoColors.white,
+                      color: AppColors.accent,
                       size: 29,
                     ),
             ),
@@ -157,7 +158,7 @@ class NavigationBanner extends StatelessWidget {
                         ? l10n.destinationReached
                         : formatManeuverDistance(distanceToManeuver),
                     style: const TextStyle(
-                      color: CupertinoColors.white,
+                      color: AppColors.accent,
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
                     ),
@@ -168,7 +169,7 @@ class NavigationBanner extends StatelessWidget {
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
-                      color: CupertinoColors.white,
+                      color: AppColors.textPrimary,
                       fontSize: 17,
                       height: 1.2,
                       fontWeight: FontWeight.w700,

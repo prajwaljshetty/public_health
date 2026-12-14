@@ -63,6 +63,14 @@
   "points": "ಅಂಕಗಳು",
   "unableToLoadAccount": "ಖಾತೆ ವಿವರಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಆಗಲಿಲ್ಲ.",
 
+  "phoneLabel": "ದೂರವಾಣಿ",
+  "verified": "ಪರಿಶೀಲಿಸಲಾಗಿದೆ",
+  "householdAccount": "ಮನೆಯವರ ಖಾತೆ",
+  "workerTagline": "ಸಂಗ್ರಹಿಸಿ. ಪರಿಶೀಲಿಸಿ. ರಕ್ಷಿಸಿ.",
+  "roleLabel": "ಪಾತ್ರ",
+  "workerCardRole": "ಕಾರ್ಮಿಕ",
+  "workerCardDescription": "ಈ ಕಾರ್ಡ್ ಹೊಂದಿರುವವರು ಅಧಿಕೃತ ತ್ಯಾಜ್ಯ ಸಂಗ್ರಹಣಾ ಕಾರ್ಮಿಕರಾಗಿದ್ದಾರೆ.",
+
   "notificationsTitle": "ಅಧಿಸೂಚನೆಗಳು",
   "notificationsSubtitle": "ನಿಮ್ಮ ಮನೆಯ ಚಟುವಟಿಕೆಗಳ ಕುರಿತು ಮಾಹಿತಿ ಪಡೆಯಿರಿ.",
   "markAllRead": "ಎಲ್ಲವನ್ನೂ ಓದಿದಂತೆ ಗುರುತಿಸಿ",
@@ -105,8 +113,8 @@
   "locationDeniedTitle": "ಸ್ಥಳದ ಅನುಮತಿ ಅಗತ್ಯ",
   "locationDeniedMessage": "ಪಿಕಪ್ ವ್ಯವಸ್ಥೆ ಮಾಡಲು ಸೆಟ್ಟಿಂಗ್ಸ್‌ನಲ್ಲಿ ಸ್ಥಳದ ಅನುಮತಿಯನ್ನು ಆನ್ ಮಾಡಿ.",
   "openSettings": "ಸೆಟ್ಟಿಂಗ್ಸ್ ತೆರೆಯಿರಿ",
-  "locationUnavailable": "ಸ್ಥಳ ಲಭ್ಯವಿಲ್ಲ. ಮುಂದುವರಿಯಲು ಸ್ಥಳದ ಅನುಮತಿ ಆನ್ ಮಾಡಿ.",
   "locationUnavailable": "ಸ್ಥಳ ಲಭ್ಯವಿಲ್ಲ",
+  "locationUnavailableMessage": "ಸ್ಥಳ ಲಭ್ಯವಿಲ್ಲ. ಮುಂದುವರಿಯಲು ಸ್ಥಳದ ಅನುಮತಿ ಆನ್ ಮಾಡಿ.",
   "currentLocationUnavailable": "ನಿಮ್ಮ ಪ್ರಸ್ತುತ ಸ್ಥಳ ಇನ್ನೂ ಲಭ್ಯವಿಲ್ಲ.",
 
   "confirmPickupRequest": "ಪಿಕಪ್ ವಿನಂತಿ ದೃಢೀಕರಿಸಿ",
@@ -170,9 +178,8 @@
   "estimatedArrival": "ಅಂದಾಜು ಆಗಮನ",
   "roadDistance": "ರಸ್ತೆ ದೂರ",
   "startNavigation": "ನ್ಯಾವಿಗೇಶನ್ ಆರಂಭಿಸಿ",
-  "unableToStartNavigation": "ನ್ಯಾವಿಗೇಶನ್ ಆರಂಭಿಸಲು ಆಗುತ್ತಿಲ್ಲ.",
-
   "unableToStartNavigation": "ನ್ಯಾವಿಗೇಶನ್ ಪ್ರಾರಂಭಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.",
+
   "rerouting": "ಹೊಸ ಮಾರ್ಗವನ್ನು ಹುಡುಕಲಾಗುತ್ತಿದೆ…",
   "arrivedAtDestination": "ನೀವು ನಿಮ್ಮ ಗಮ್ಯಸ್ಥಾನವನ್ನು ತಲುಪಿದ್ದೀರಿ",
   "continueOnRoute": "ಮಾರ್ಗದಲ್ಲಿ ಮುಂದುವರಿಯಿರಿ",
@@ -182,14 +189,12 @@
   "arrival": "ಆಗಮನ",
   "endNavigation": "ನ್ಯಾವಿಗೇಶನ್ ಮುಗಿಸಿ",
 
-
   "verifyYourPickup": "ಪಿಕಪ್ ದೃಢೀಕರಿಸಿ",
   "pickupQrInstructions": "ಕಾರ್ಮಿಕರು ಬಂದಾಗ QR ಕೋಡ್ ರಚಿಸಿ, ಹಸ್ತಾಂತರ ದೃಢೀಕರಿಸಲು ಅವರಿಗೆ ತೋರಿಸಿ.",
   "generateQrCode": "QR ಕೋಡ್ ರಚಿಸಿ",
   "verifyPickup": "ಪಿಕಪ್ ದೃಢೀಕರಿಸಿ",
   "scanHouseholdQrCode": "ಮನೆಯ QR ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ",
   "scanHouseholdQrInstructions": "ಮನೆಯವರ ಪಿಕಪ್ QR ಕೋಡ್ ತೋರಿಸಲು ಕೇಳಿ, ಹಸ್ತಾಂತರ ದೃಢೀಕರಿಸಲು ಸ್ಕ್ಯಾನ್ ಮಾಡಿ.",
-  "scanQrCode": "QR ಸ್ಕ್ಯಾನ್ ಮಾಡಿ",
   "scanQrCode": "QR ಸ್ಕ್ಯಾನ್ ಮಾಡಿ",
   "positionQrCode": "ಚೌಕಟ್ಟಿನೊಳಗೆ QR ಕೋಡ್ ಇರಿಸಿ.",
   "cameraUnavailable": "ಕ್ಯಾಮೆರಾ ಲಭ್ಯವಿಲ್ಲ",
@@ -219,9 +224,25 @@
   "serverDownFooter": "ನಿಮ್ಮ ತಾಳ್ಮೆಗೆ ಧನ್ಯವಾದಗಳು.",
   "networkError": "ಸರ್ವರ್‌ಗೆ ಸಂಪರ್ಕಿಸಲು ಆಗುತ್ತಿಲ್ಲ.",
   "serverConnectionError": "ಸರ್ವರ್‌ಗೆ ಸಂಪರ್ಕಿಸಲು ಆಗುತ್ತಿಲ್ಲ.",
-  "invalidServerResponse": "ಸರ್ವರ್‌ನಿಂದ ಅನಿರೀಕ್ಷಿತ ಪ್ರತಿಕ್ರಿಯೆ ಬಂದಿದೆ.",
   "invalidServerResponse": "ಸರ್ವರ್‌ನಿಂದ ಅಮಾನ್ಯ ಪ್ರತಿಕ್ರಿಯೆ ಬಂದಿದೆ.",
+  "unexpectedServerResponse": "ಸರ್ವರ್‌ನಿಂದ ಅನಿರೀಕ್ಷಿತ ಪ್ರತಿಕ್ರಿಯೆ ಬಂದಿದೆ.",
   "sessionExpired": "ಸೆಷನ್ ಅವಧಿ ಮುಗಿದಿದೆ. ಮತ್ತೆ ಸೈನ್ ಇನ್ ಮಾಡಿ.",
   "somethingWentWrong": "ಏನೋ ತಪ್ಪಾಗಿದೆ.",
-  "tryAgain": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ"
+  "tryAgain": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
+
+  "today": "ಇಂದು",
+  "yesterday": "ನಿನ್ನೆ",
+  "earlier": "ಹಿಂದೆ",
+  "todayAt": "ಇಂದು, {time}",
+  "@todayAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationLoadError": "ಅಧಿಸೂಚನೆಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+  "unreadFetchError": "ಓದದ ಅಧಿಸೂಚನೆಗಳನ್ನು ಪಡೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.",
+  "readFetchError": "ಓದಿದ ಅಧಿಸೂಚನೆಗಳನ್ನು ಪಡೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ."
 }
+

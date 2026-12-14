@@ -434,6 +434,48 @@ abstract class AppLocalizations {
   /// **'Couldn\'t load your account.'**
   String get unableToLoadAccount;
 
+  /// No description provided for @phoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'PHONE'**
+  String get phoneLabel;
+
+  /// No description provided for @verified.
+  ///
+  /// In en, this message translates to:
+  /// **'VERIFIED'**
+  String get verified;
+
+  /// No description provided for @householdAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Household Account'**
+  String get householdAccount;
+
+  /// No description provided for @workerTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'COLLECT. VERIFY. PROTECT.'**
+  String get workerTagline;
+
+  /// No description provided for @roleLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'ROLE'**
+  String get roleLabel;
+
+  /// No description provided for @workerCardRole.
+  ///
+  /// In en, this message translates to:
+  /// **'WORKER'**
+  String get workerCardRole;
+
+  /// No description provided for @workerCardDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'THE HOLDER OF THIS CARD IS AN OFFICIAL COLLECTION WORKER.'**
+  String get workerCardDescription;
+
   /// No description provided for @notificationsTitle.
   ///
   /// In en, this message translates to:
@@ -667,6 +709,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Location Unavailable'**
   String get locationUnavailable;
+
+  /// No description provided for @locationUnavailableMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Location unavailable. Turn on location access to continue.'**
+  String get locationUnavailableMessage;
 
   /// No description provided for @currentLocationUnavailable.
   ///
@@ -1238,6 +1286,12 @@ abstract class AppLocalizations {
   /// **'Received an invalid response from the server.'**
   String get invalidServerResponse;
 
+  /// No description provided for @unexpectedServerResponse.
+  ///
+  /// In en, this message translates to:
+  /// **'Received an unexpected response from the server.'**
+  String get unexpectedServerResponse;
+
   /// No description provided for @sessionExpired.
   ///
   /// In en, this message translates to:
@@ -1255,6 +1309,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try Again'**
   String get tryAgain;
+
+  /// No description provided for @today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get today;
+
+  /// No description provided for @yesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get yesterday;
+
+  /// No description provided for @earlier.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier'**
+  String get earlier;
+
+  /// No description provided for @todayAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Today, {time}'**
+  String todayAt(String time);
+
+  /// No description provided for @notificationLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to load notifications. Please try again.'**
+  String get notificationLoadError;
+
+  /// No description provided for @unreadFetchError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to fetch unread notifications.'**
+  String get unreadFetchError;
+
+  /// No description provided for @readFetchError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to fetch read notifications.'**
+  String get readFetchError;
 }
 
 class _AppLocalizationsDelegate

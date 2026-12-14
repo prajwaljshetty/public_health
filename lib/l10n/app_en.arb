@@ -63,6 +63,14 @@
   "points": "Points",
   "unableToLoadAccount": "Couldn't load your account.",
 
+  "phoneLabel": "PHONE",
+  "verified": "VERIFIED",
+  "householdAccount": "Household Account",
+  "workerTagline": "COLLECT. VERIFY. PROTECT.",
+  "roleLabel": "ROLE",
+  "workerCardRole": "WORKER",
+  "workerCardDescription": "THE HOLDER OF THIS CARD IS AN OFFICIAL COLLECTION WORKER.",
+
   "notificationsTitle": "Notifications",
   "notificationsSubtitle": "Stay updated with your household activity.",
   "markAllRead": "Mark all read",
@@ -105,8 +113,8 @@
   "locationDeniedTitle": "Location Access Required",
   "locationDeniedMessage": "Turn on location access in Settings so we can schedule your pickup.",
   "openSettings": "Open Settings",
-  "locationUnavailable": "Location unavailable. Turn on location access to continue.",
   "locationUnavailable": "Location Unavailable",
+  "locationUnavailableMessage": "Location unavailable. Turn on location access to continue.",
   "currentLocationUnavailable": "Your current location isn't available yet.",
 
   "confirmPickupRequest": "Confirm Pickup Request",
@@ -172,7 +180,6 @@
   "startNavigation": "Start Navigation",
   "unableToStartNavigation": "Couldn't start navigation.",
 
-  "unableToStartNavigation": "Couldn't start navigation.",
   "rerouting": "Rerouting…",
   "arrivedAtDestination": "You have arrived at your destination",
   "continueOnRoute": "Continue on route",
@@ -188,7 +195,6 @@
   "verifyPickup": "Verify Pickup",
   "scanHouseholdQrCode": "Scan Household QR Code",
   "scanHouseholdQrInstructions": "Ask the household to show their pickup QR code, then scan it to verify the handover.",
-  "scanQrCode": "Scan QR",
   "scanQrCode": "Scan QR",
   "positionQrCode": "Align the QR code within the frame.",
   "cameraUnavailable": "Camera Unavailable",
@@ -218,9 +224,24 @@
   "serverDownFooter": "Thanks for your patience.",
   "networkError": "Can't connect to the server.",
   "serverConnectionError": "Can't connect to the server.",
-  "invalidServerResponse": "Received an unexpected response from the server.",
   "invalidServerResponse": "Received an invalid response from the server.",
+  "unexpectedServerResponse": "Received an unexpected response from the server.",
   "sessionExpired": "Your session expired. Sign in again to continue.",
   "somethingWentWrong": "Something went wrong.",
-  "tryAgain": "Try Again"
+  
+  "tryAgain": "Try Again",
+  "today": "Today",
+  "yesterday": "Yesterday",
+  "earlier": "Earlier",
+  "todayAt": "Today, {time}",
+  "@todayAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationLoadError": "Unable to load notifications. Please try again.",
+  "unreadFetchError": "Unable to fetch unread notifications.",
+  "readFetchError": "Unable to fetch read notifications."
 }

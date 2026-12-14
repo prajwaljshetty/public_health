@@ -14,13 +14,13 @@ import 'package:public_health/l10n/app_localizations.dart';
 import 'package:public_health/Language/language_switcher.dart';
 
 // Pickup Card :
-import 'package:public_health/App/Workers/pickupcard.dart';
+import 'package:public_health/App/Workers/Pickup/pickupcard.dart';
 
 // API
 import 'package:public_health/Services/API/Workers/api_service.dart';
 
 // Profile :
-import 'package:public_health/App/Workers/profile.dart';
+import 'package:public_health/App/Workers/Profile/profile.dart';
 
 // Notification Page ;
 import 'package:public_health/App/Workers/Notifications/notification.dart';
@@ -29,7 +29,7 @@ import 'package:public_health/App/Workers/Notifications/notification.dart';
 import 'package:public_health/App/Workers/Map/map.dart';
 
 // Accepted pickups :
-import 'package:public_health/App/Workers/acceptedpickups.dart';
+import 'package:public_health/App/Workers/Pickup/acceptedpickups.dart';
 
 // Geolocator :
 import 'package:geolocator/geolocator.dart';
@@ -293,11 +293,35 @@ class _HomePageState extends State<HomePage> {
 
                         if (pickups.isEmpty) {
                           return SizedBox(
-                            height: 200,
+                            height: 300,
                             child: Center(
-                              child: Text(
-                                l10n.noAvailablePickups,
-                                style: AppText.indicator,
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Container(
+                                    width: 72,
+                                    height: 72,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(22),
+                                      border: Border.all(width: 1),
+                                    ),
+                                    child: const Icon(
+                                      CupertinoIcons.tray,
+                                      size: 30,
+                                      color: AppColors.accent,
+                                    ),
+                                  ),
+
+                                  const SizedBox(height: 16),
+
+                                  Text(
+                                    l10n.noAvailablePickups,
+                                    textAlign: TextAlign.center,
+                                    style: AppText.cardSubtitle.copyWith(
+                                      fontSize: 14,
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
                           );

@@ -192,6 +192,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get unableToLoadAccount => 'Couldn\'t load your account.';
 
   @override
+  String get phoneLabel => 'PHONE';
+
+  @override
+  String get verified => 'VERIFIED';
+
+  @override
+  String get householdAccount => 'Household Account';
+
+  @override
+  String get workerTagline => 'COLLECT. VERIFY. PROTECT.';
+
+  @override
+  String get roleLabel => 'ROLE';
+
+  @override
+  String get workerCardRole => 'WORKER';
+
+  @override
+  String get workerCardDescription =>
+      'THE HOLDER OF THIS CARD IS AN OFFICIAL COLLECTION WORKER.';
+
+  @override
   String get notificationsTitle => 'Notifications';
 
   @override
@@ -317,6 +339,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get locationUnavailable => 'Location Unavailable';
+
+  @override
+  String get locationUnavailableMessage =>
+      'Location unavailable. Turn on location access to continue.';
 
   @override
   String get currentLocationUnavailable =>
@@ -621,6 +647,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Received an invalid response from the server.';
 
   @override
+  String get unexpectedServerResponse =>
+      'Received an unexpected response from the server.';
+
+  @override
   String get sessionExpired =>
       'Your session expired. Sign in again to continue.';
 
@@ -629,4 +659,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tryAgain => 'Try Again';
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get yesterday => 'Yesterday';
+
+  @override
+  String get earlier => 'Earlier';
+
+  @override
+  String todayAt(String time) {
+    return 'Today, $time';
+  }
+
+  @override
+  String get notificationLoadError =>
+      'Unable to load notifications. Please try again.';
+
+  @override
+  String get unreadFetchError => 'Unable to fetch unread notifications.';
+
+  @override
+  String get readFetchError => 'Unable to fetch read notifications.';
 }

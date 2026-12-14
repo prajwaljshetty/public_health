@@ -4,6 +4,7 @@ class AssetMapper {
 
   // Gifs :
   static String running = 'assets/gifs/running.gif';
+  static String workerprofile = 'assets/gifs/workerprofile.gif';
 
   // Lottie :
   static String pickupConfirmed = 'assets/animations/pickupConfirmed.json';

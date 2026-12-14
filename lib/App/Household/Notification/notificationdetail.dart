@@ -149,14 +149,15 @@ class _NotificationDetailPageState extends State<NotificationDetailPage> {
                                           ),
                                           border: Border.all(
                                             color: AppColors.border,
-                                            width: 1.2,
+                                            width: 1,
                                           ),
+
                                           boxShadow: [
                                             BoxShadow(
                                               color: AppColors.backgroundblack
-                                                  .withValues(alpha: 0.06),
+                                                  .withValues(alpha: 0.09),
                                               blurRadius: 16,
-                                              offset: const Offset(0, 5),
+                                              offset: const Offset(0, 9),
                                             ),
                                           ],
                                         ),
@@ -218,7 +219,12 @@ class _NotificationDetailPageState extends State<NotificationDetailPage> {
                                               height: 2,
                                               child: CustomPaint(
                                                 painter: DashedLinePainter(
-                                                  color: AppColors.accent,
+                                                  color: const Color.fromARGB(
+                                                    255,
+                                                    177,
+                                                    177,
+                                                    177,
+                                                  ),
                                                 ),
                                               ),
                                             ),
