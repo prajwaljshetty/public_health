@@ -116,6 +116,8 @@ class _NotificationDetailPageState extends State<NotificationDetailPage> {
                     child: IntrinsicHeight(
                       child: Center(
                         child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             ConstrainedBox(
@@ -229,19 +231,11 @@ class _NotificationDetailPageState extends State<NotificationDetailPage> {
                                               ),
                                             ),
                                             const SizedBox(height: 18),
-                                            Expanded(
-                                              child: SingleChildScrollView(
-                                                physics:
-                                                    const BouncingScrollPhysics(),
-                                                child: Text(
-                                                  content?.description ?? '',
-                                                  style: AppText.subtitle
-                                                      .copyWith(
-                                                        color: AppColors
-                                                            .textPrimary,
-                                                        height: 1.55,
-                                                      ),
-                                                ),
+                                            Text(
+                                              content?.description ?? '',
+                                              style: AppText.subtitle.copyWith(
+                                                color: AppColors.textPrimary,
+                                                height: 1.55,
                                               ),
                                             ),
                                             Align(

@@ -2,28 +2,31 @@ import 'dart:async';
 
 import 'package:flutter/cupertino.dart';
 
-// Theme
+// Theme :
 import 'package:public_health/Theme/theme.dart';
 
-// Assets
+// Assets :
 import 'package:public_health/assetmaper.dart';
 
-// Language
+// Language :
 import 'package:public_health/l10n/app_localizations.dart';
 
-// Home
+// Home :
 import 'package:public_health/App/Household/home.dart';
 
-// Providers
+// Providers :
 import 'package:provider/provider.dart';
 import 'package:public_health/Providers/User/user.dart';
 import 'package:public_health/Providers/Household/requestpickup.dart';
 
-// Lottie
+// Lottie :
 import 'package:lottie/lottie.dart';
 
-// Services
+// Services :
 import 'package:public_health/Services/API/Household/api_service.dart';
+
+// Audio :
+import 'package:audioplayers/audioplayers.dart';
 
 class PickupRequestConfirmationPage extends StatefulWidget {
   const PickupRequestConfirmationPage({super.key});
@@ -40,6 +43,7 @@ class _PickupRequestConfirmationPageState
   bool _loading = false;
 
   late final AnimationController _controller;
+  final AudioPlayer _audioPlayer = AudioPlayer();
 
   static const _animationDuration = Duration(milliseconds: 350);
 
@@ -54,6 +58,7 @@ class _PickupRequestConfirmationPageState
 
   @override
   void dispose() {
+    _audioPlayer.dispose();
     _controller.dispose();
     super.dispose();
   }
@@ -168,7 +173,16 @@ class _PickupRequestConfirmationPageState
   void _onAnimationLoaded(LottieComposition composition) {
     _controller.duration = composition.duration;
     _controller.value = 0;
+
     _controller.animateTo(_animationEnd, curve: Curves.linear);
+
+    _playSuccessSound();
+  }
+
+  Future<void> _playSuccessSound() async {
+    await Future.delayed(const Duration(milliseconds: 1400));
+
+    await _audioPlayer.play(AssetSource(AssetMapper.successAudio), volume: 0.2);
   }
 
   void _goHome() {

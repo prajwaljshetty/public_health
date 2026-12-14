@@ -24,6 +24,9 @@ import 'package:public_health/Providers/User/user.dart';
 // Services :
 import 'package:public_health/Services/API/Workers/api_service.dart';
 
+// Audio :
+import 'package:audioplayers/audioplayers.dart';
+
 class PickupAcceptanceConfirmationPage extends StatefulWidget {
   final String pickupId;
   final String username;
@@ -53,6 +56,7 @@ class _PickupAcceptanceConfirmationPageState
     extends State<PickupAcceptanceConfirmationPage>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
+  final AudioPlayer _audioPlayer = AudioPlayer();
 
   bool _accepted = false;
   bool _loading = false;
@@ -71,6 +75,7 @@ class _PickupAcceptanceConfirmationPageState
 
   @override
   void dispose() {
+    _audioPlayer.dispose();
     _controller.dispose();
     super.dispose();
   }
@@ -127,6 +132,7 @@ class _PickupAcceptanceConfirmationPageState
 
       if (_animationLoaded) {
         _playAnimation();
+        _playSuccessSound();
       }
     } on TimeoutException {
       if (!mounted) return;
@@ -174,12 +180,21 @@ class _PickupAcceptanceConfirmationPageState
 
     if (_accepted) {
       _playAnimation();
+      _playSuccessSound();
     }
   }
 
   void _playAnimation() {
     _controller.value = 0;
     _controller.animateTo(_animationEnd, curve: Curves.linear);
+  }
+
+  Future<void> _playSuccessSound() async {
+    await Future.delayed(const Duration(milliseconds: 1400));
+
+    if (!mounted) return;
+
+    await _audioPlayer.play(AssetSource(AssetMapper.successAudio), volume: 0.3);
   }
 
   void _goHome() {

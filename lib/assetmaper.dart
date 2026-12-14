@@ -13,4 +13,7 @@ class AssetMapper {
   static String pulse = 'assets/animations/pulse.json';
   static String imagecheck = 'assets/animations/imagecheck.json';
   static String garbagetruck = 'assets/animations/garbagetruck.json';
+
+  // Audio :
+  static String successAudio = 'audio/success.mp3';
 }

@@ -116,6 +116,8 @@ class _NotificationDetailPageState extends State<NotificationDetailPage> {
                     child: IntrinsicHeight(
                       child: Center(
                         child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             ConstrainedBox(
@@ -139,7 +141,7 @@ class _NotificationDetailPageState extends State<NotificationDetailPage> {
                                       top: 0,
                                       left: 8,
                                       right: 8,
-                                      height: 275,
+
                                       child: Container(
                                         padding: const EdgeInsets.all(22),
                                         decoration: BoxDecoration(
@@ -223,19 +225,11 @@ class _NotificationDetailPageState extends State<NotificationDetailPage> {
                                               ),
                                             ),
                                             const SizedBox(height: 18),
-                                            Expanded(
-                                              child: SingleChildScrollView(
-                                                physics:
-                                                    const BouncingScrollPhysics(),
-                                                child: Text(
-                                                  content?.description ?? '',
-                                                  style: AppText.subtitle
-                                                      .copyWith(
-                                                        color: AppColors
-                                                            .textPrimary,
-                                                        height: 1.55,
-                                                      ),
-                                                ),
+                                            Text(
+                                              content?.description ?? '',
+                                              style: AppText.subtitle.copyWith(
+                                                color: AppColors.textPrimary,
+                                                height: 1.55,
                                               ),
                                             ),
                                             Align(

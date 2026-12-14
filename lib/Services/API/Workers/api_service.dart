@@ -192,7 +192,7 @@ class ApiService {
 
     return _apiRequest(
       method: 'POST',
-      path: '/workers/notifications/register-device',
+      path: '/worker/notifications/register-device',
       userprovider: userprovider,
       body: {
         'device_id': deviceId,
@@ -209,7 +209,7 @@ class ApiService {
 
     return _apiRequest(
       method: 'DELETE',
-      path: '/workers/notifications/unregister-device',
+      path: '/worker/notifications/unregister-device',
       userprovider: userprovider,
       queryParameters: {'device_id': deviceId},
     );

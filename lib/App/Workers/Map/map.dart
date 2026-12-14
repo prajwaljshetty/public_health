@@ -26,11 +26,16 @@ import 'package:lottie/lottie.dart';
 // QR Scanner :
 import 'package:mobile_scanner/mobile_scanner.dart';
 
+// Audio :
+import 'package:audioplayers/audioplayers.dart';
+
 // Provider
 import 'package:provider/provider.dart';
 import 'package:public_health/Providers/User/user.dart';
 import 'package:public_health/Providers/Navigation/location.dart';
 import 'package:public_health/Providers/Navigation/navigation.dart';
+
+// Location :
 import 'package:public_health/Services/Navigation/directions.dart';
 import 'package:public_health/Services/Navigation/custom_navigation.dart';
 import 'package:public_health/App/Workers/Map/navigationoverlay.dart';
@@ -68,7 +73,7 @@ class MapPage extends StatefulWidget {
   State<MapPage> createState() => _MapPageState();
 }
 
-class _MapPageState extends State<MapPage> {
+class _MapPageState extends State<MapPage> with SingleTickerProviderStateMixin {
   static const _pickupSourceId = 'pickup-source';
   static const _pickupLayerId = 'pickup-layer';
   static const _routeSourceId = 'navigation-route-source';
@@ -117,15 +122,30 @@ class _MapPageState extends State<MapPage> {
   String get _verificationCode => _codeController.text;
   bool get _isCodeComplete => _verificationCode.length == 6;
 
+  late final AnimationController _successController;
+  final AudioPlayer _audioPlayer = AudioPlayer();
+  static const double _animationEnd = 0.88;
+
   AppLocalizations get _l10n => AppLocalizations.of(context)!;
+
+  @override
+  void initState() {
+    super.initState();
+    _successController = AnimationController(vsync: this);
+  }
 
   @override
   void dispose() {
     _navigationLocationProvider?.removeListener(_onLocationChanged);
     _customNavigationController?.removeListener(_onCustomNavigationChanged);
     _customNavigationController?.dispose();
+
     _codeController.dispose();
     _codeFocusNode.dispose();
+
+    _successController.dispose();
+    unawaited(_audioPlayer.dispose());
+
     super.dispose();
   }
 
@@ -961,6 +981,10 @@ class _MapPageState extends State<MapPage> {
       }
     });
 
+    if (success) {
+      unawaited(_playSuccessSound());
+    }
+
     _isScanned = false;
   }
 
@@ -1194,6 +1218,14 @@ class _MapPageState extends State<MapPage> {
     );
   }
 
+  Future<void> _playSuccessSound() async {
+    await Future.delayed(const Duration(milliseconds: 1400));
+
+    if (!mounted) return;
+
+    await _audioPlayer.play(AssetSource(AssetMapper.successAudio), volume: 0.3);
+  }
+
   Widget _buildSuccessContent() {
     final l10n = _l10n;
 
@@ -1202,10 +1234,16 @@ class _MapPageState extends State<MapPage> {
         const SizedBox(height: 20),
         Lottie.asset(
           AssetMapper.pickupConfirmed,
+          controller: _successController,
           width: 100,
           height: 100,
           fit: BoxFit.contain,
           repeat: false,
+          onLoaded: (composition) {
+            _successController.duration = composition.duration;
+
+            _successController.animateTo(_animationEnd, curve: Curves.linear);
+          },
         ),
         const SizedBox(height: 18),
         Text(

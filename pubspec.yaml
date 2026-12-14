@@ -36,6 +36,7 @@ dependencies:
   flutter_local_notifications: ^23.0.4
   firebase_core: ^5.2.0
   uuid: ^4.7.0
+  audioplayers: ^6.8.1
 
 dev_dependencies:
   flutter_test:
@@ -63,3 +64,6 @@ flutter:
     - assets/animations/pulse.json
     - assets/animations/imagecheck.json
     - assets/animations/garbagetruck.json
+
+    # Sounds 
+    - assets/audio/success.mp3
