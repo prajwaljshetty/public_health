@@ -111,9 +111,10 @@ class NavigationBanner extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppColors.backgroundwhite,
           borderRadius: BorderRadius.circular(22),
+          border: BoxBorder.all(width: 1),
           boxShadow: [
             BoxShadow(
-              color: CupertinoColors.black.withAlpha(35),
+              color: CupertinoColors.black.withAlpha(15),
               blurRadius: 18,
               offset: const Offset(0, 7),
             ),
@@ -339,7 +340,7 @@ class RecenterButton extends StatelessWidget {
           ],
         ),
         child: const Icon(
-          CupertinoIcons.map_pin_ellipse,
+          CupertinoIcons.location_north_fill,
           color: AppColors.accent,
           size: 20,
         ),

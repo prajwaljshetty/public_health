@@ -22,7 +22,7 @@ class AppColors {
   static const primarycoin = Color(0xFFE3B81C);
   static const secondarycoin = Color(0xFFB8910F);
 
-  static const red = CupertinoColors.systemRed;
+  static const red = Color(0xFFD94343);
 }
 
 class AppText {

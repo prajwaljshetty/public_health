@@ -5,7 +5,7 @@ class AppConfig {
   static const String webSocketBaseUrl = 'ws://$ip:8000';
 
   // Mapbox
-  static const String accessToken = 'YOUR_PUBLIC_PK_TOKEN';
+  static const String accessToken = '';
 
   static const String mapboxDirectionBaseUrl =
       'https://api.mapbox.com/directions/v5/mapbox';

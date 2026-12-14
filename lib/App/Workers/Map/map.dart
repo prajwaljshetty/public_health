@@ -229,6 +229,22 @@ class _MapPageState extends State<MapPage> {
           pulsingEnabled: true,
           pulsingColor: AppColors.accent.toARGB32(),
           pulsingMaxRadius: 30,
+
+          puckBearingEnabled: true,
+          puckBearing: PuckBearing.HEADING,
+        ),
+      );
+
+      await mapboxMap.compass.updateSettings(
+        CompassSettings(
+          enabled: true,
+          visibility: true,
+          clickable: true,
+          fadeWhenFacingNorth: false,
+
+          position: OrnamentPosition.TOP_RIGHT,
+          marginTop: 10,
+          marginRight: 16,
         ),
       );
 
